@@ -13,7 +13,7 @@
     el.textContent = get(el.dataset.field) ?? "";
   });
 
-  document.getElementById("heroMeta").textContent = [P.date, P.time, P.venue].filter(Boolean).join(" · ");
+  document.getElementById("heroMeta").textContent = [P.date, P.time, P.venue].filter(Boolean).join(" | ");
 
   const [brandName, ...brandPlace] = P.church.split(",");
   document.getElementById("brandName").textContent = brandName.trim();
@@ -271,6 +271,18 @@
   };
 
   flip.on("changeOrientation", () => requestAnimationFrame(scaleText));
+  const swipeHint = document.getElementById("swipeHint");
+  const indexHint = document.getElementById("indexHint");
+  const indexButtonHint = document.getElementById("indexButtonHint");
+  let indexHintDismissed = false;
+  let indexButtonHintDismissed = false;
+  flip.on("flip", (e) => {
+    const onOrder = orderPageIdx.includes(e.data);
+    const hasIndexBtn = !!(pages[e.data] && pages[e.data].numbered && pages[e.data].cls !== "pg-order");
+    if (swipeHint) swipeHint.classList.add("is-hidden");
+    if (indexHint && !indexHintDismissed) indexHint.classList.toggle("is-hidden", !onOrder);
+    if (indexButtonHint && !indexButtonHintDismissed) indexButtonHint.classList.toggle("is-hidden", !hasIndexBtn);
+  });
   window.addEventListener("resize", () => requestAnimationFrame(scaleText));
   scaleText();
 
@@ -291,10 +303,19 @@
   });
 
   bookEl.addEventListener("click", (e) => {
+    if (!document.body.classList.contains("reading")) openReader();
     const t = e.target.closest("[data-page]");
     if (t) {
       e.preventDefault();
       e.stopPropagation();
+      if (t.classList.contains("order-link") && indexHint) {
+        indexHintDismissed = true;
+        indexHint.classList.add("is-hidden");
+      }
+      if (t.classList.contains("page-index") && indexButtonHint) {
+        indexButtonHintDismissed = true;
+        indexButtonHint.classList.add("is-hidden");
+      }
       flip.flip(Number(t.dataset.page));
     }
   });
@@ -333,8 +354,13 @@
 
   const closeReader = () => {
     if (!document.body.classList.contains("reading")) return;
+    if (flip.getCurrentPageIndex() !== 0) flip.turnToPage(0);
+    if (indexHint) indexHint.classList.add("is-hidden");
+    if (indexButtonHint) indexButtonHint.classList.add("is-hidden");
+    if (swipeHint) swipeHint.classList.remove("is-hidden");
     setReading(false);
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen();
     if (history.state && history.state.reader) history.back();
   };
 
@@ -351,11 +377,13 @@
       if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     }
   });
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement) closeReader();
-  });
+  const onFullscreenChange = () => {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) closeReader();
+  };
+  document.addEventListener("fullscreenchange", onFullscreenChange);
+  document.addEventListener("webkitfullscreenchange", onFullscreenChange);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeReader();
+    if (e.key === "Escape" || e.key === "Esc") closeReader();
   });
 
   // ---- Header overlay pages (Achens & Credits) -------------------------------

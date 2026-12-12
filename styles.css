@@ -338,9 +338,157 @@ button.btn {
 }
 
 .book-stage {
+  position: relative;
   width: min(100%, 1500px);
   height: calc(100svh - 9.8rem);
   min-height: 420px;
+}
+
+.swipe-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(20, 26, 68, 0.88);
+  border: 1px solid rgba(243, 199, 107, 0.55);
+  color: var(--gold-soft);
+  font-family: var(--head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.swipe-hint.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 8px);
+}
+
+/* Sits just above the Index button on lyric pages. */
+.index-button-hint {
+  bottom: 4.6rem;
+}
+
+.swipe-motion {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 2.6rem;
+  height: 1.4rem;
+}
+
+.swipe-arrows {
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0.85;
+  animation: swipeArrows 1.8s ease-in-out infinite;
+}
+
+.swipe-hand {
+  position: absolute;
+  right: 0;
+  display: inline-flex;
+  color: var(--gold-soft);
+  animation: swipeHand 1.8s ease-in-out infinite;
+}
+
+@keyframes swipeHand {
+  0% {
+    transform: translateX(0) rotate(8deg);
+    opacity: 0;
+  }
+  18% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  72% {
+    transform: translateX(-1.35rem) rotate(-10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-1.55rem) rotate(-10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes swipeArrows {
+  0%, 100% {
+    opacity: 0.25;
+    transform: translateX(0.15rem);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translateX(-0.15rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hand,
+  .swipe-arrows,
+  .tap-icon,
+  .tap-icon::before {
+    animation: none;
+  }
+}
+
+.tap-icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  color: var(--gold-soft);
+  animation: tapBob 1.5s ease-in-out infinite;
+}
+
+.tap-icon::before {
+  content: "";
+  position: absolute;
+  top: -0.15rem;
+  left: 50%;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  transform: translateX(-50%) scale(0.4);
+  opacity: 0;
+  animation: tapRipple 1.5s ease-out infinite;
+}
+
+@keyframes tapBob {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(2px) scale(0.92);
+  }
+}
+
+@keyframes tapRipple {
+  0%, 30% {
+    transform: translateX(-50%) scale(0.4);
+    opacity: 0;
+  }
+  45% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-50%) scale(1.6);
+    opacity: 0;
+  }
 }
 
 /* Reader mode */
@@ -377,17 +525,58 @@ body.reading .book-open {
   height: 2.75rem;
   border: 0;
   border-radius: 50%;
-  background: var(--gold);
-  color: var(--night);
+  background:
+    radial-gradient(circle at 32% 28%, #fff3d1 0%, var(--gold-soft) 35%, var(--gold) 70%, #c99840 100%);
+  color: var(--plum);
   font-size: 1.2rem;
   font-weight: 700;
   line-height: 1;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 0 0 2px rgba(75, 42, 107, 0.55), 0 0 0 5px rgba(243, 199, 107, 0.35), 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Soft pulsing halo so the close control is easy to spot. */
+.reader-close::before {
+  content: "";
+  position: absolute;
+  inset: -0.45rem;
+  border-radius: 50%;
+  border: 1.5px solid rgba(243, 199, 107, 0.7);
+  pointer-events: none;
+  animation: closeHalo 2.4s ease-out infinite;
+}
+
+.reader-close:hover,
+.reader-close:focus-visible {
+  transform: rotate(90deg) scale(1.08);
+  box-shadow: 0 0 0 2px rgba(75, 42, 107, 0.55), 0 0 0 6px rgba(243, 199, 107, 0.5), 0 8px 26px rgba(243, 199, 107, 0.35);
+  outline: none;
+}
+
+@keyframes closeHalo {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reader-close::before {
+    animation: none;
+    opacity: 0;
+  }
 }
 
 body.reading .reader-close {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .book {
@@ -997,10 +1186,11 @@ body.reading .reader-close {
 .header-link {
   flex: none;
   min-height: 2.5rem;
-  padding: 0 1.1rem;
-  border: 1px solid rgba(243, 199, 107, 0.6);
-  border-radius: 999px;
-  background: rgba(20, 26, 68, 0.55);
+  padding: 0.25rem 0.2rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: none;
   color: var(--gold-soft);
   font-family: var(--head);
   font-weight: 700;
@@ -1008,12 +1198,14 @@ body.reading .reader-close {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   cursor: pointer;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
 .header-link:hover,
 .header-link:focus-visible {
-  background: var(--gold);
-  color: var(--night);
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+  outline: none;
 }
 
 /* ---- Credits page -------------------------------------------------------------- */

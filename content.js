@@ -210,6 +210,8 @@ O'er hill and dale, telling their tale
 Gaily they ring while people sing
 Songs of good cheer. Christmas is here!
 
+---
+
 Merry, Merry, Merry
 Merry Christmas
 Merry, Merry, Merry
