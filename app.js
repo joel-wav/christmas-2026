@@ -186,12 +186,12 @@
     const rows = items
       .map((o) => {
         n += 1;
-        const jump =
-          o.ref && refPage[o.ref] !== undefined
-            ? `<button class="jump" data-page="${refPage[o.ref]}" aria-label="Go to page ${refPage[o.ref]}">p.${refPage[o.ref]}</button>`
-            : "";
+        const target = o.ref && refPage[o.ref] !== undefined ? refPage[o.ref] : null;
         const by = o.by ? `<small>${esc(o.by)}</small>` : "";
-        return `<li><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span>${jump}</li>`;
+        if (target !== null) {
+          return `<li><a class="order-link" href="#page-${target}" data-page="${target}" aria-label="${esc(o.item)}, go to page ${target}"><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span></a></li>`;
+        }
+        return `<li><span class="no">${n}</span><span class="it"><span>${esc(o.item)}</span>${by}</span></li>`;
       })
       .join("");
     const head = ci === 0 ? pageHead("Order of Service") : '<p class="pg-running">Order of Service (contd.)</p>';
@@ -222,6 +222,7 @@
     minHeight: 400,
     maxHeight: 1280,
     showCover: true,
+    showPageCorners: false,
     usePortrait: true,
     mobileScrollSupport: true,
     clickEventForward: true,
@@ -275,9 +276,27 @@
 
   if (document.fonts) document.fonts.ready.then(fitPages);
 
+  // Keep St.PageFlip from starting a page turn when tapping a jump link or the Index button.
+  ["mousedown", "touchstart", "pointerdown"].forEach((ev) => {
+    bookEl.addEventListener(
+      ev,
+      (e) => {
+        if (e.target.closest("[data-page]")) {
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+        }
+      },
+      { capture: true }
+    );
+  });
+
   bookEl.addEventListener("click", (e) => {
     const t = e.target.closest("[data-page]");
-    if (t) flip.flip(Number(t.dataset.page));
+    if (t) {
+      e.preventDefault();
+      e.stopPropagation();
+      flip.flip(Number(t.dataset.page));
+    }
   });
 
   document.addEventListener("keydown", (e) => {
