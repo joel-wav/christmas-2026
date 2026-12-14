@@ -32,7 +32,7 @@ window.PROGRAM = {
     { item: "Carol – Vellicheru muthukal minnum", by: "Parish Choir", ref: "carol3" },
     { item: "Presidential Address", by: "Rev. Dr. T. Johnson" },
     { item: "2nd Bible Reading – John 1:1-5", by: "Mrs. Vincy Shaji" },
-    { item: "Carol – Pulkootil Pookaalam", by: "Sevika Sangham" },
+    { item: "Carol – Pulkootil Pookaalam", by: "Sevika Sangham", ref: "pulkootilPookaalam" },
     { item: "Carol – Shanta Rathri Sundara Rathri", by: "Senior Citizens", ref: "shantaRathri" },
     { item: "3rd Bible Reading – Luke 2:10-14", by: "Ms. Sneha Johnson" },
     { item: "Carol – Thaarangal Nirayaayi", by: "Parish Choir", ref: "carol4" },
@@ -156,6 +156,27 @@ Cheraam Cheraam
 Aniyaniyaayi
 Lokathin Raajaave
 Onnaai Varavelkkaam`,
+    },
+    pulkootilPookaalam: {
+      title: "Pulkootil Pookaalam",
+      lyrics: `
+Doore doore dooreya vaanil
+Thaarakam kanthurannu
+Mele raavil venprabhayode
+Gaayakar aagatharaay
+Ha ha ha ha hallelujah
+Ha ga ha ha hallelujah
+Haa le luuu ya
+
+Sehathin sunuvaay naadhan
+paaride vannu pirannu
+poo paithalin punchiriyil
+sneham poothulanju
+
+Onnaamanaay namme maattaan
+Randaam aadam vannu pirannu
+Bethlaheil pulkkudathil
+Daivam boojathanaay`,
     },
     shantaRathri: {
       title: "Shaantha Raathri, Sundhara Raathri",
