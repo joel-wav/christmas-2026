@@ -41,7 +41,7 @@ window.PROGRAM = {
     { item: "Christmas Message", by: "Rev. Fr. Cyril Varghese" },
     { item: "Carol – Divi Nundi Bhuviki (Telugu)", by: "Parish Choir", ref: "carol6" },
     { item: "Offertory – Kraisthavare Vandanaykunarin", ref: "offertory" },
-    { item: "Carol – Masiha aaya hai", by: "Young Families" },
+    { item: "Carol – Masiha aaya hai", by: "Young Families", ref: "masihaAayaHai" },
     { item: "Carol – Rakillikal kooki melle", by: "Parish Choir", ref: "carol7" },
     { item: "Carol – O thou that tellest", by: "Parish Choir", ref: "carol8" },
     { item: "Santa Claus", by: "D2D Carol Team" },
@@ -318,6 +318,37 @@ The glory of the Lord
 Is risen upon thee`,
     },
     offertory: { title: "", lyrics: "" },
+    masihaAayaHai: {
+      title: "Masiha Aaya Hai",
+      lyrics: `
+Masiha aaya hai
+Jag me khushiyaa laaya hai
+Saare jahaan me aaj
+Ye paigaam aaya hai (2)
+Masiha aaya hai jag mein khushiyaa laya hai
+
+Bibi mariyam usey sulaane
+Meethi lori gaati hai
+Bade pyaar se usey sulaane
+Kaandho pe sehlaati hai (2)
+Masih ka raaj aaya hai
+Taare ne batlaya hai (2)
+Kyaa ?
+
+Thokar maaro soot boot ko
+Pehle dil ko saaf karo
+Jo bhi hoga dushman apna
+Pehle usko maaf karo (2)
+Masih ka raaj aaya hai
+Taare ne batlaya hai (2)
+Kyaa ?
+
+Nammude santhoshathal yeshuvin piravi lokam ariyatte
+Oro veettilum hridayangalilum unniyeshu janikkyatte
+Masih ka raaj aaya hai
+Taare ne batlaya hai (2)
+Kyaa ?`,
+    },
     felizNavidad: { title: "", lyrics: "" },
     silentNight: {
       title: "Silent Night",
