@@ -377,7 +377,7 @@ Kaandho pe sehlaati hai (2)
 Masih ka raaj aaya hai
 Taare ne batlaya hai (2)
 Kyaa ?
-
+---
 Thokar maaro soot boot ko
 Pehle dil ko saaf karo
 Jo bhi hoga dushman apna
