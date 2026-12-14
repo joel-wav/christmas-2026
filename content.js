@@ -425,7 +425,19 @@ Masih ka raaj aaya hai
 Taare ne batlaya hai (2)
 Kyaa ?`,
     },
-    felizNavidad: { title: "", lyrics: "" },
+    felizNavidad: {
+      title: "Feliz Navidad",
+      lyrics: `
+Feliz Navidad
+Feliz Navidad
+Feliz Navidad
+Próspero año y felicidad
+
+I wanna wish you a merry Christmas
+I wanna wish you a merry Christmas
+I wanna wish you a merry Christmas
+From the bottom of my heart`,
+    },
     silentNight: {
       title: "Silent Night",
       lyrics: `
