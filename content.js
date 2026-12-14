@@ -522,7 +522,9 @@ Christ the Saviour is born.”`,
       role: "Parish President · Presidential Address",
       // Put the photo in assets/ (e.g. assets/achen-1.jpg) and set its path here. Empty shows a placeholder.
       photo: "assets/achen-johnson.jpg",
-      bio: "", // Brief description (plain text; blank lines start a new paragraph)
+      bio: `Christmas Greetings
+
+Christmas reminds us that God’s greatest gift to humanity is His Son, Jesus Christ. The birth of Christ brings hope to the hopeless, light to those in darkness, and peace to a troubled world. As we celebrate His coming through carols and fellowship, may we also become messengers of His love and bearers of His light. May the joy of Christmas renew our faith, strengthen our relationships, and inspire us to share His love with everyone.`, // Brief description (plain text; blank lines start a new paragraph)
     },
     {
       name: "Rev. Fr. Cyril Varghese",
