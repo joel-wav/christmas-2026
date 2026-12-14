@@ -521,7 +521,7 @@ Christ the Saviour is born.”`,
       name: "Rev. Dr. T. Johnson",
       role: "Parish President · Presidential Address",
       // Put the photo in assets/ (e.g. assets/achen-1.jpg) and set its path here. Empty shows a placeholder.
-      photo: "",
+      photo: "assets/achen-johnson.jpg",
       bio: "", // Brief description (plain text; blank lines start a new paragraph)
     },
     {
