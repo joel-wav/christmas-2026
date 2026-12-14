@@ -528,7 +528,7 @@ Christ the Saviour is born.”`,
       name: "Rev. Fr. Cyril Varghese",
       role: "Vicar, St. Mary's Orthodox Syrian Church · Christmas Message",
       // Put the photo in assets/ (e.g. assets/achen-2.jpg) and set its path here. Empty shows a placeholder.
-      photo: "",
+      photo: "assets/achen-cyril.jpeg",
       bio: "", // Brief description (plain text; blank lines start a new paragraph)
     },
   ],
