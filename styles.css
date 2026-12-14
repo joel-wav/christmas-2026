@@ -1405,7 +1405,8 @@ body.credits-open {
     column-gap: 2rem;
   }
 
-  .credit-role.wide {
+  .credit-role.wide,
+  .credit-role:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }

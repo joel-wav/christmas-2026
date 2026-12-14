@@ -366,7 +366,7 @@ Jesus, Lord, at Thy birth.`,
   // Shown on the Credits page (header button), not in the book. Add, remove or rename freely.
   credits: {
     // Put the photo in assets/ (e.g. assets/choir.jpg) and set its path here. Empty shows a placeholder.
-    photo: "",
+    photo: "assets/choir.jpg",
     photoCaption: "St. Thomas Mar Thoma Church Choir",
     sections: [
       {
@@ -398,7 +398,8 @@ Jesus, Lord, at Thy birth.`,
         groups: [
           { role: "Audio, Video and Live", names: ["Shaji C Mathew", "Joel Shaji Mathew", "Aaron Shaji Mathew"] },
           { role: "Sound", names: ["Billy (Grace Audio)"] },
-          { role: "Website & Design", names: ["Sasha John","Joel Mathew Philip"] },
+          { role: "Website", names: ["Joel Mathew Philip"] },
+          { role: "Design", names: ["Sasha Cherian"] },
         ],
       },
       {
