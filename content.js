@@ -84,7 +84,40 @@ window.PROGRAM = {
   },
 
   lyrics: {
-    openingHymn: { title: "Vishwasikale Va!", lyrics: "" },
+    openingHymn: {
+      title: "Vishwasikale Va!",
+      lyrics: `
+Vishwasikale Vaa
+Thushta Maanasarai
+Vanniduka Vaa, Ningal
+Bethlahemil
+Vaa Vannu Kaanmin
+Thrivishtapa Raajan
+
+Ha Vegam Vannu Paadin
+Ha Vegam Vannu Vazhthin
+Vaa Vegam Vannu Vaazhthin
+Karthave
+---
+Devadi Ma Devan
+Shree Yeshu Karthaavu
+Ee Loke Vannudichu
+Kanyakayil
+Rajaadhi Raajan
+Srushtiyalla Jaathan
+
+Ee Bhoomiyil Jaathan
+Prabha Erum Raajan
+Eesho Thampuranu
+Sthothram Paadin
+Paril Ullore
+Vandanam Karettin
+
+Malakhamarodu
+Melam Koodi Paadin
+Swarlokha Nivasikale Paadin
+Mahonnathathil Daivathinu Sthothram`,
+    },
     carol1: {
       title: "",
       lyrics: `
