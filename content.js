@@ -454,13 +454,20 @@ Glories stream from heaven afar,
 Heavenly hosts sing Alleluia!
 Christ the Saviour is born,
 Christ the Saviour is born!
-
+---
 Silent night, holy night,
 Son of God, love's pure light;
 Radiant beams from Thy holy face
 With the dawn of redeeming grace,
 Jesus, Lord, at Thy birth,
-Jesus, Lord, at Thy birth.`,
+Jesus, Lord, at Thy birth.
+
+Silent Night! Holy Night!
+Wondrous star, lend thy light;
+With the angels let us sing
+Alleluia to our King:
+“Christ the Saviour is born!
+Christ the Saviour is born.”`,
     },
   },
 
