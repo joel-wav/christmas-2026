@@ -33,7 +33,7 @@ window.PROGRAM = {
     { item: "Presidential Address", by: "Rev. Dr. T. Johnson" },
     { item: "2nd Bible Reading – John 1:1-5", by: "Mrs. Vincy Shaji" },
     { item: "Carol – Pulkootil Pookaalam", by: "Sevika Sangham" },
-    { item: "Carol – Shanta Rathri Sundara Rathri", by: "Senior Citizens" },
+    { item: "Carol – Shanta Rathri Sundara Rathri", by: "Senior Citizens", ref: "shantaRathri" },
     { item: "3rd Bible Reading – Luke 2:10-14", by: "Ms. Sneha Johnson" },
     { item: "Carol – Thaarangal Nirayaayi", by: "Parish Choir", ref: "carol4" },
     { item: "Carol – Carol of the Bells", by: "Parish Choir", ref: "carol5" },
@@ -156,6 +156,28 @@ Cheraam Cheraam
 Aniyaniyaayi
 Lokathin Raajaave
 Onnaai Varavelkkaam`,
+    },
+    shantaRathri: {
+      title: "Shaantha Raathri, Sundhara Raathri",
+      lyrics: `
+Shaantha Raathri, Sundhara Raathri
+Thaaram Theliyum Raathri
+Dheva Geetham, Muzhangum Raathri
+Daiva Soonuvin Raathri
+
+Raathri Shobhitha Raathriyil
+Lokam Urangum Velayil
+Aadukal Maadukal Goshaalayil
+Modhamode Thala Vanangi
+Gabriyelin Vaarthayinnu
+Sathyamaakum raathriyil..
+
+Loka Jeevitha Paathayil
+Thaaram Udhikkum Veedhiyil
+Dhikkukal Thedi Vannidunnu
+Njanikalaam Moovaravar
+Ponnu Moor Kunthirikkam
+Kaazhchaveikkum Raathriyil`,
     },
     carol4: {
       title: "",
