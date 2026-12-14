@@ -393,7 +393,51 @@ The glory
 The glory of the Lord
 Is risen upon thee`,
     },
-    offertory: { title: "", lyrics: "" },
+    offertory: {
+      title: "",
+      lyrics: `
+Christhavarae, vandanekkunarin
+Kristhu kannyajaatham cheytha naalil
+Bhaagyoadaye athbhuthamee sneham
+Agocharamallo ithin marmmam
+Vaane doothanmaar padi ithaadyam
+Manushyavathaaram ghoashichivar
+
+Kaaval kaakkum idayarum kaettu
+Daivadootha swaram, bhayam vaenda
+Nalla varttha kondu varunu njan
+Ellavarkkumulloaru rakshakan
+Innu janichu daiva vaagdattham
+Onnupolum pizhaykka nishchayam
+
+Doothaganam akasham muzhakki
+Geetham paadi aartthu unnathatthil
+Daivatthinu mahathwam bhoomiyil
+Daivaprasadamullorkku saamam
+Veendeduppin sneham doothanmaarkkum
+Pandae ashcharyam geethavumathu
+---
+Aattidayar oadi Bethlaeminu
+Kuttiyaai pultthozhutthil kandavar
+Rakshakane ammayodu koode
+Sookshmam dootha vaakyam ennarinju
+Saakshichengum athbhutha kaazhchaye
+Ghoshichoraadyam Yeshuve ivar
+
+Christmas modam aattidayareppol
+Prasthaavikkaam sthothra swaratthode
+Nashtam theerkkum ee shishuvine naam
+Thotti thottu kroosholam noakki kaan
+Nishtayode pinchelka krupayaal
+Nashta swargam veendum praapippolam
+
+Geetham paadam rakshayin moadatthaal
+Doothar madhye nilkkaam jayam kondu
+Innu pirannavante mahathwam
+Minnunnundallo nammude chuttum
+Nithyam paadum rakshapettoar sthuthi
+Nithyanaam swargeeya rajavinu`,
+    },
     masihaAayaHai: {
       title: "Masiha Aaya Hai",
       lyrics: `
